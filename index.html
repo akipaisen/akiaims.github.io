@@ -50,29 +50,19 @@
   .cols > .win:nth-child(2) { margin-left: 28px; width: calc(100% - 28px); }
   .cols > .win:nth-child(3) { margin-left: 18px; width: calc(100% - 18px); }
 
-  /* latest video + links side by side */
-  .pair { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 36px; align-items: start; }
-  .pair > .win { width: 100%; }
-  .pair > #links { margin-top: 40px; }
-
   .win.wide { width: min(680px, 100%); align-self: center; }
 
-  @media (max-width: 960px) {
-    .pair { grid-template-columns: 1fr; }
-    .pair > #links { margin-top: 0; }
-  }
-
-  /* widescreen: three columns + a video/setup row (the script at the bottom moves the windows in) */
+  /* widescreen: three columns + the setup photos centred underneath (the script at the bottom moves the windows in) */
   .wl { display: none; }
   @media (min-width: 1360px) {
     .stage.is-wide { max-width: min(1560px, 94vw); }
-    .stage.is-wide .cols, .stage.is-wide .pair { display: none; }
+    .stage.is-wide .cols { display: none; }
     .stage.is-wide .wl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; align-items: start; }
     .wl-col { display: flex; flex-direction: column; gap: 36px; min-width: 0; }
     .wl-col:nth-child(2) { margin-top: 28px; }
-    /* video gets more width so a 16:9 player and the 3:2 photo window end up about the same height */
-    .wl-row { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 36px; align-items: start; }
-    .stage.is-wide .wl .win, .stage.is-wide #topartists { width: 100%; margin: 0; }
+    .wl-row { grid-column: 1 / -1; display: flex; justify-content: center; }
+    .stage.is-wide .wl .win { width: 100%; margin: 0; }
+    .stage.is-wide .wl-row .win { width: min(760px, 100%); }
   }
 
   /* ---------- about ---------- */
@@ -161,46 +151,8 @@
   .files a .ext { color: var(--mute); }
   .files a:hover { background: var(--bar); }
 
-  /* ---------- top artists (last.fm) ---------- */
-  #topartists { width: min(420px, 100%); }
-  .ta { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .ta a {
-    display: grid;
-    grid-template-columns: 46px 1fr;
-    gap: 10px;
-    align-items: center;
-    padding: 3px;
-    text-decoration: none;
-  }
-  .ta a:hover { background: var(--bar); }
-  .ta-art {
-    display: grid;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    object-fit: cover;
-    border: 2px solid var(--line);
-    background: var(--pale);
-    color: var(--mute);
-  }
-  .ta-meta { min-width: 0; display: grid; gap: 4px; }
-  .ta-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .ta-rank { margin-right: 6px; color: var(--mute); }
-  .ta-row { display: flex; align-items: center; gap: 8px; }
-  .ta-bar { flex: 1; height: 10px; border: 2px solid var(--line); background: var(--pale); }
-  .ta-bar i { display: block; height: 100%; background: var(--line); }
-  .ta-plays { min-width: 4.8em; text-align: right; white-space: nowrap; font-size: 13px; color: var(--mute); }
+  /* status line + footer link used inside windows (kovaak's) */
   .ta-msg { margin: 0; color: var(--mute); }
-
-  /* album of the week, featured above the artist list */
-  .aotw { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 2px solid var(--line); }
-  .aotw-head { margin: 0 0 6px; font-family: var(--display); font-size: 17px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
-  .aotw a { display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: center; padding: 3px; text-decoration: none; }
-  .aotw a:hover { background: var(--bar); }
-  .aotw img { width: 72px; height: 72px; object-fit: cover; border: 2px solid var(--line); background: var(--pale); }
-  .aotw-text { display: grid; min-width: 0; }
-  .aotw-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 17px; }
-  .aotw-meta { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; color: var(--mute); }
   .ta-foot { margin: 12px 0 0; text-align: right; font-size: 14px; }
 
   /* ---------- kovaak's ---------- */
@@ -236,10 +188,11 @@
   .vid-foot { margin: 10px 0 0; text-align: right; font-size: 14px; }
 
   @media (max-width: 760px) {
-    /* one stack; kovaak's moves below top artists so status stays near the top */
+    /* one stack; kovaak's and links move below now playing so status stays near the top */
     .cols { columns: auto; display: flex; flex-direction: column; gap: 36px; }
     .cols > .win:nth-child(n) { margin: 0; width: 100%; }
     #kovaaks { order: 1; }
+    #links { order: 2; }
   }
 
   /* easter egg window */
@@ -323,7 +276,7 @@
         <li><span class="ic"><i class="sdot offline"></i></span><span id="t-status">checking…</span></li>
         <li><span class="ic">🕐</span><span id="t-time"></span></li>
         <li id="r-bpm" hidden><span class="ic">🤍</span><span id="t-bpm"></span></li>
-        <li id="r-game" hidden><span class="ic" id="i-game">🎮</span><span id="t-game"></span></li>
+        <li id="r-game" hidden><span class="ic" aria-hidden="true"></span><span id="t-game"></span></li>
         <li id="r-live" hidden><span class="ic"><i class="live-dot"></i></span><a href="https://www.twitch.tv/akiaims" target="_blank" rel="noopener">live on twitch&nbsp;↗</a><span class="live-up" id="t-live"></span></li>
       </ul>
     </div>
@@ -345,40 +298,6 @@
     </div>
   </section>
 
-  <section class="win" id="topartists" aria-labelledby="ta-t">
-    <header class="bar"><span id="ta-t">Top Artists · 7 days</span><button class="min" type="button" aria-label="collapse top artists" aria-expanded="true">–</button></header>
-    <div class="body">
-      <div class="aotw" id="aotw" hidden>
-        <p class="aotw-head">album of the week</p>
-        <a id="aotw-link" target="_blank" rel="noopener">
-          <img id="aotw-art" width="72" height="72" alt="">
-          <span class="aotw-text"><span class="aotw-name" id="aotw-name"></span><span class="aotw-meta" id="aotw-meta"></span></span>
-        </a>
-      </div>
-      <ol class="ta" id="ta-list" hidden></ol>
-      <p class="ta-msg" id="ta-msg">loading…</p>
-      <p class="ta-foot"><a href="https://www.last.fm/user/ecchisin" target="_blank" rel="noopener">full stats on last.fm&nbsp;↗</a></p>
-    </div>
-  </section>
-
-  </div>
-
-  <div class="pair">
-
-  <section class="win" id="video" aria-labelledby="video-t">
-    <header class="bar"><span id="video-t">Latest Video</span><button class="min" type="button" aria-label="collapse latest video" aria-expanded="true">–</button></header>
-    <div class="body">
-      <!-- the channel's long-form uploads playlist (UULF + channel id minus "UC") always opens on the newest video -->
-      <div class="vid">
-        <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UULFk--ZUn_jI1zT7t3crWzs-Q"
-                title="aki's latest youtube video" loading="lazy"
-                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-      <p class="vid-foot"><a href="https://www.youtube.com/@akiaims" target="_blank" rel="noopener">more on my channel&nbsp;↗</a></p>
-    </div>
-  </section>
-
   <section class="win" id="links" aria-labelledby="links-t">
     <header class="bar"><span id="links-t">Links</span><button class="min" type="button" aria-label="collapse links" aria-expanded="true">–</button></header>
     <div class="body">
@@ -396,6 +315,20 @@
   </section>
 
   </div>
+
+  <section class="win wide" id="video" aria-labelledby="video-t">
+    <header class="bar"><span id="video-t">Latest Video</span><button class="min" type="button" aria-label="collapse latest video" aria-expanded="true">–</button></header>
+    <div class="body">
+      <!-- the channel's long-form uploads playlist (UULF + channel id minus "UC") always opens on the newest video -->
+      <div class="vid">
+        <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UULFk--ZUn_jI1zT7t3crWzs-Q"
+                title="aki's latest youtube video" loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <p class="vid-foot"><a href="https://www.youtube.com/@akiaims" target="_blank" rel="noopener">more on my channel&nbsp;↗</a></p>
+    </div>
+  </section>
 
   <section class="win wide" id="setup" aria-labelledby="setup-t">
     <header class="bar"><span id="setup-t">Setup</span><button class="min" type="button" aria-label="collapse setup" aria-expanded="true">–</button></header>
@@ -505,11 +438,7 @@
       const playing = acts.filter(a => a.type === 0 && !GAME_BLOCKLIST.some(b => (a.name || '').toLowerCase().includes(b)));
       const game = playing.find(a => (a.name || '').toLowerCase().includes('oyasumi')) || playing[0];
       $('#r-game').hidden = !game;
-      if (game) {
-        const n = game.name.toLowerCase();
-        $('#i-game').textContent = n.includes('oyasumi') ? '💤' : n.includes('vrchat') ? '🥽' : '🎮';
-        $('#t-game').textContent = game.name;
-      }
+      if (game) $('#t-game').textContent = game.name;
 
       spotify = d.listening_to_spotify && d.spotify ? d.spotify : null;
       renderNowPlaying();
@@ -553,110 +482,12 @@
   setInterval(fetchLanyard, 20000);
   setInterval(tickNowPlaying, 1000);
 
-  /* ================= top artists (last.fm, rolling 7 days) ================= */
-  // read-only public api key — fine to ship in the page. never put the shared secret here.
-  const LASTFM_KEY = '855d171b0f49e0d68f659b598fdff979';
-  const LASTFM_USER = 'ecchisin';
-  const BLANK_ART = '2a96cbd8b46e442fc41c2b86b821562f'; // last.fm's grey-star placeholder image
-
-  const lastfm = params => fetch('https://ws.audioscrobbler.com/2.0/?' +
-    new URLSearchParams({ ...params, api_key: LASTFM_KEY, format: 'json' })).then(r => r.json());
-
-  const coverOf = images => {
-    const url = ((images || []).find(i => i.size === 'large') || {})['#text'] || '';
-    return url && !url.includes(BLANK_ART) ? url : '';
-  };
-
   function el(tag, cls, text) {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
     if (text != null) e.textContent = text;
     return e;
   }
-
-  function artistRow(artist, rank, maxPlays, cover) {
-    const li = el('li');
-    const a = el('a');
-    a.href = /^https:\/\/www\.last\.fm\//.test(artist.url) ? artist.url : `https://www.last.fm/user/${LASTFM_USER}`;
-    a.target = '_blank'; a.rel = 'noopener';
-
-    let art;
-    if (cover) {
-      art = el('img', 'ta-art');
-      art.src = cover; art.alt = ''; art.width = 46; art.height = 46; art.loading = 'lazy';
-    } else {
-      art = el('span', 'ta-art', '♪');
-      art.setAttribute('aria-hidden', 'true');
-    }
-
-    const meta = el('span', 'ta-meta');
-    const name = el('span', 'ta-name');
-    name.append(el('span', 'ta-rank', rank + '.'), artist.name);
-    const plays = +artist.playcount;
-    const row = el('span', 'ta-row');
-    const bar = el('span', 'ta-bar');
-    const fill = el('i');
-    fill.style.width = (maxPlays ? plays / maxPlays * 100 : 0).toFixed(1) + '%';
-    bar.append(fill);
-    bar.setAttribute('aria-hidden', 'true');
-    row.append(bar, el('span', 'ta-plays', plays + (plays === 1 ? ' play' : ' plays')));
-    meta.append(name, row);
-
-    a.append(art, meta);
-    li.append(a);
-    return li;
-  }
-
-  async function loadTopArtists() {
-    const msg = $('#ta-msg'), list = $('#ta-list');
-    try {
-      const [top, albums] = await Promise.all([
-        lastfm({ method: 'user.gettopartists', user: LASTFM_USER, period: '7day', limit: 5 }),
-        lastfm({ method: 'user.gettopalbums', user: LASTFM_USER, period: '7day', limit: 100 })
-      ]);
-      if (top.error) throw new Error(top.message);
-      const artists = (top.topartists && top.topartists.artist) || [];
-      if (!artists.length) { msg.textContent = 'no scrobbles in the last 7 days'; return; }
-
-      // cover art = my most-played album by that artist this week
-      const covers = {};
-      for (const al of (albums.topalbums && albums.topalbums.album) || []) {
-        const key = al.artist.name.toLowerCase(), url = coverOf(al.image);
-        if (url && !covers[key]) covers[key] = url;
-      }
-      // fallback: the artist's most popular album overall
-      await Promise.all(artists.filter(a => !covers[a.name.toLowerCase()]).map(async a => {
-        try {
-          const r = await lastfm({ method: 'artist.gettopalbums', artist: a.name, limit: 1 });
-          const url = coverOf((((r.topalbums || {}).album) || [])[0]?.image);
-          if (url) covers[a.name.toLowerCase()] = url;
-        } catch (e) {}
-      }));
-
-      const maxPlays = Math.max(...artists.map(a => +a.playcount));
-      list.replaceChildren(...artists.map((a, i) => artistRow(a, i + 1, maxPlays, covers[a.name.toLowerCase()])));
-      list.hidden = false;
-      msg.hidden = true;
-
-      // album of the week = her most-played album in the same 7 days
-      const aotw = ((albums.topalbums && albums.topalbums.album) || [])[0];
-      if (aotw) {
-        const link = $('#aotw-link');
-        link.href = /^https:\/\/www\.last\.fm\//.test(aotw.url) ? aotw.url : `https://www.last.fm/user/${LASTFM_USER}`;
-        const cover = coverOf(aotw.image);
-        const art = $('#aotw-art');
-        if (cover) { art.src = cover; art.hidden = false; } else { art.hidden = true; }
-        $('#aotw-name').textContent = aotw.name;
-        const plays = +aotw.playcount;
-        $('#aotw-meta').textContent = `${aotw.artist.name} · ${plays} ${plays === 1 ? 'play' : 'plays'}`;
-        $('#aotw').hidden = false;
-      }
-    } catch (e) {
-      msg.textContent = "couldn't reach last.fm rn";
-    }
-  }
-
-  loadTopArtists();
 
   /* ================= kovaak's (public webapp api — it allows requests from this site) ================= */
   const KV = 'https://kovaaks.com/webapp-backend', KV_USER = 'akiaims', KV_CACHE = 'aki-kovaaks-v3';
@@ -769,8 +600,8 @@
   const WIDE = matchMedia('(min-width: 1360px)');
   const stage = $('.stage');
   const home = [...stage.querySelectorAll('.win')].map(w => ({ w, parent: w.parentElement }));
-  const PLAN = [['about', 'status', 'np'], ['kovaaks'], ['topartists', 'links']];
-  const ROW = ['video', 'setup'];
+  const PLAN = [['about', 'status', 'np'], ['kovaaks'], ['links', 'video']];
+  const ROW = ['setup'];
   const wl = el('div', 'wl');
   const wlCols = PLAN.map(() => el('div', 'wl-col'));
   const wlRow = el('div', 'wl-row');
