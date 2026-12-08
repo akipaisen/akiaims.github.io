@@ -52,7 +52,7 @@
 
   .win.wide { width: min(680px, 100%); align-self: center; }
 
-  /* widescreen: three columns + the setup photos centred underneath (the script at the bottom moves the windows in) */
+  /* widescreen: three columns (the script at the bottom moves the windows in) */
   .wl { display: none; }
   @media (min-width: 1360px) {
     .stage.is-wide { max-width: min(1560px, 94vw); }
@@ -61,6 +61,7 @@
     .wl-col { display: flex; flex-direction: column; gap: 36px; min-width: 0; }
     .wl-col:nth-child(2) { margin-top: 28px; }
     .wl-row { grid-column: 1 / -1; display: flex; justify-content: center; }
+    .wl-row:empty { display: none; }
     .stage.is-wide .wl .win { width: 100%; margin: 0; }
     .stage.is-wide .wl-row .win { width: min(760px, 100%); }
   }
@@ -168,6 +169,18 @@
   }
   .kv-volt b { display: block; font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1; letter-spacing: .04em; text-transform: uppercase; }
   .kv-volt span { font-size: 13px; opacity: .8; }
+  /* evxl ratings snapshot */
+  .evxl { margin-bottom: 14px; }
+  .evxl .kv-head a { color: inherit; }
+  .evxl-main, .evxl-cats { display: grid; gap: 8px; }
+  .evxl-main { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 8px; }
+  .evxl-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .evxl-main > div, .evxl-cats > div { display: grid; padding: 5px 8px 4px; border: 2px solid var(--line); background: var(--pale); }
+  .evxl span { font-size: 12px; color: var(--mute); }
+  .evxl b { font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1; }
+  .evxl-cats b { font-size: 21px; }
+  .evxl em { font-style: normal; font-size: 12px; color: var(--deep); }
+  .evxl-best { margin: 8px 0 0; font-size: 13px; color: var(--mute); }
   .kv-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
   .kv-stats div { padding: 6px 4px 4px; border: 2px solid var(--line); background: var(--pale); text-align: center; }
   .kv-stats b { display: block; font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1; }
@@ -250,25 +263,6 @@
     </div>
   </section>
 
-  <section class="win" id="kovaaks" aria-labelledby="kv-t">
-    <header class="bar"><span id="kv-t">KovaaK's</span><button class="min" type="button" aria-label="collapse kovaak's" aria-expanded="true">–</button></header>
-    <div class="body">
-      <div class="kv-volt" id="kv-volt" hidden>
-        <div><b id="kv-volt-rank"></b><span id="kv-volt-sub"></span></div>
-      </div>
-      <div class="kv-stats" id="kv-stats" hidden>
-        <div><b id="kv-runs"></b><span>runs</span></div>
-        <div><b id="kv-scen"></b><span>scenarios</span></div>
-        <div><b id="kv-last"></b><span>last played</span></div>
-      </div>
-      <p class="kv-head">recent pbs</p>
-      <ol class="kv-pbs" id="kv-pbs" hidden></ol>
-      <p class="ta-msg" id="kv-msg">loading…</p>
-      <p class="kv-most" id="kv-most" hidden></p>
-      <p class="ta-foot"><a href="https://kovaaks.com/kovaaks/profile?username=akiaims" target="_blank" rel="noopener">full profile on kovaak's&nbsp;↗</a></p>
-    </div>
-  </section>
-
   <section class="win" id="status" aria-labelledby="status-t">
     <header class="bar"><span id="status-t">Status</span><button class="min" type="button" aria-label="collapse status" aria-expanded="true">–</button></header>
     <div class="body">
@@ -311,6 +305,39 @@
         <li><a href="https://www.last.fm/user/ecchisin" target="_blank" rel="noopener"><span>last.fm</span><span class="ext">↗</span></a></li>
         <li><a href="https://kova.page/aki" target="_blank" rel="noopener"><span>kova</span><span class="ext">↗</span></a></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="win" id="kovaaks" aria-labelledby="kv-t">
+    <header class="bar"><span id="kv-t">KovaaK's</span><button class="min" type="button" aria-label="collapse kovaak's" aria-expanded="true">–</button></header>
+    <div class="body">
+      <div class="kv-volt" id="kv-volt" hidden>
+        <div><b id="kv-volt-rank"></b><span id="kv-volt-sub"></span></div>
+      </div>
+      <!-- evxl ratings: a hand-updated snapshot (evxl has no public api, so these can't be live) -->
+      <div class="evxl">
+        <p class="kv-head">ratings · <a href="https://beta.evxl.app/u/akiaims" target="_blank" rel="noopener">via evxl&nbsp;↗</a> · dec 8</p>
+        <div class="evxl-main">
+          <div><span>peak</span><b>#9,754</b><em>top 2.14%</em></div>
+          <div><span>versatility</span><b>#7,218</b><em>top 1.62%</em></div>
+        </div>
+        <div class="evxl-cats">
+          <div><span>clicking</span><b>#13,215</b><em>top 2.91%</em></div>
+          <div><span>tracking</span><b>#4,182</b><em>top 0.95%</em></div>
+          <div><span>switching</span><b>#10,757</b><em>top 2.4%</em></div>
+        </div>
+        <p class="evxl-best">best skill: reactive tracking · #3,069 · top 0.81%</p>
+      </div>
+      <div class="kv-stats" id="kv-stats" hidden>
+        <div><b id="kv-runs"></b><span>runs</span></div>
+        <div><b id="kv-scen"></b><span>scenarios</span></div>
+        <div><b id="kv-last"></b><span>last played</span></div>
+      </div>
+      <p class="kv-head">recent pbs</p>
+      <ol class="kv-pbs" id="kv-pbs" hidden></ol>
+      <p class="ta-msg" id="kv-msg">loading…</p>
+      <p class="kv-most" id="kv-most" hidden></p>
+      <p class="ta-foot"><a href="https://kovaaks.com/kovaaks/profile?username=akiaims" target="_blank" rel="noopener">full profile on kovaak's&nbsp;↗</a></p>
     </div>
   </section>
 
@@ -600,8 +627,8 @@
   const WIDE = matchMedia('(min-width: 1360px)');
   const stage = $('.stage');
   const home = [...stage.querySelectorAll('.win')].map(w => ({ w, parent: w.parentElement }));
-  const PLAN = [['about', 'status', 'np'], ['kovaaks'], ['links', 'video']];
-  const ROW = ['setup'];
+  const PLAN = [['about', 'status', 'np', 'links'], ['kovaaks'], ['video', 'setup']];
+  const ROW = [];
   const wl = el('div', 'wl');
   const wlCols = PLAN.map(() => el('div', 'wl-col'));
   const wlRow = el('div', 'wl-row');
