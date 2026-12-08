@@ -270,7 +270,7 @@
         <li><span class="ic"><i class="sdot offline"></i></span><span id="t-status">checking…</span></li>
         <li><span class="ic">🕐</span><span id="t-time"></span></li>
         <li id="r-bpm" hidden><span class="ic">🤍</span><span id="t-bpm"></span></li>
-        <li id="r-game" hidden><span class="ic" aria-hidden="true"></span><span id="t-game"></span></li>
+        <li id="r-game" hidden><span class="ic" id="i-game" aria-hidden="true"></span><span id="t-game"></span></li>
         <li id="r-live" hidden><span class="ic"><i class="live-dot"></i></span><a href="https://www.twitch.tv/akiaims" target="_blank" rel="noopener">live on twitch&nbsp;↗</a><span class="live-up" id="t-live"></span></li>
       </ul>
     </div>
@@ -465,7 +465,13 @@
       const playing = acts.filter(a => a.type === 0 && !GAME_BLOCKLIST.some(b => (a.name || '').toLowerCase().includes(b)));
       const game = playing.find(a => (a.name || '').toLowerCase().includes('oyasumi')) || playing[0];
       $('#r-game').hidden = !game;
-      if (game) $('#t-game').textContent = game.name;
+      if (game) {
+        const n = game.name.toLowerCase();
+        // a heart-rate readout (e.g. "💙 96 BPM") brings its own emoji, so no game icon for it
+        $('#i-game').textContent = /\d+\s*bpm/i.test(game.name) ? ''
+          : n.includes('oyasumi') ? '💤' : n.includes('vrchat') ? '🥽' : '🎮';
+        $('#t-game').textContent = game.name;
+      }
 
       spotify = d.listening_to_spotify && d.spotify ? d.spotify : null;
       renderNowPlaying();
